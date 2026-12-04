@@ -1,18 +1,27 @@
 import { NextResponse } from 'next/server';
 
-// Cria o lead (com contato + nota) direto no Kommo.
-// Variáveis de ambiente na Vercel:
-//   KOMMO_TOKEN        (obrigatória) token de longa duração da integração "amf automação claude"
-//   KOMMO_SUBDOMAIN    (opcional)    padrão: amfestopas
-//   KOMMO_PIPELINE_ID  (opcional)    id do funil de destino; sem ele, vai para o funil principal
+// Recebe o lead do formulário do lp e entrega ao CRM próprio da AMF.
+//
+// 03/12/2026: a Kommo foi cortada (402) e o projeto Supabase do lp sumiu do DNS,
+// então desde 03/12 07:01 nenhum lead do formulário era salvo. Agora o destino é
+// o webhook do n8n (o mesmo do site institucional). O PC lê o n8n a cada 5 min
+// (AMF-DADOS/site_form_para_crm.py), cria o lead no FUNIL DE ATAQUE / ENTRADA
+// RECEPTIVA com a tag site-form e avisa no Telegram. Contrato combinado com a
+// frente CRM: POST JSON com header Origin do lp; 200 = recebido.
+//
+// Variável opcional na Vercel: N8N_SITE_FORM_URL (padrão abaixo).
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+
+const WEBHOOK =
+  process.env.N8N_SITE_FORM_URL || 'https://n8n.amfestopas.com.br/webhook/amf-site-form';
 
 type Body = {
   nome?: string;
   telefone?: string;
   email?: string;
+  empresa?: string;
   prazo_compra?: string;
   mensagem?: string;
   origem?: Record<string, string>;
@@ -22,12 +31,6 @@ const clean = (v: unknown, max = 500) =>
   typeof v === 'string' ? v.trim().slice(0, max) : '';
 
 export async function POST(req: Request) {
-  const token = process.env.KOMMO_TOKEN;
-  const sub = process.env.KOMMO_SUBDOMAIN || 'amfestopas';
-  if (!token) {
-    return NextResponse.json({ ok: false, error: 'KOMMO_TOKEN não configurado' }, { status: 500 });
-  }
-
   let body: Body;
   try {
     body = await req.json();
@@ -36,73 +39,55 @@ export async function POST(req: Request) {
   }
 
   const nome = clean(body.nome, 120);
-  const telefone = clean(body.telefone, 40).replace(/[^\d+]/g, '');
-  const email = clean(body.email, 120);
-  const prazo = clean(body.prazo_compra, 80);
-  const mensagem = clean(body.mensagem, 2000);
-
-  if (!nome || telefone.replace(/\D/g, '').length < 10) {
+  const digits = clean(body.telefone, 40).replace(/\D/g, '');
+  if (!nome || digits.length < 10) {
     return NextResponse.json({ ok: false, error: 'Nome e telefone são obrigatórios' }, { status: 400 });
   }
+  // Telefone sempre em E.164 (+55...), regra da casa para o CRM.
+  const sem55 = digits.startsWith('55') && digits.length >= 12 ? digits.slice(2) : digits;
+  const telefone = `+55${sem55}`;
 
-  // Normaliza telefone BR para +55...
-  const digits = telefone.replace(/\D/g, '');
-  const fone = digits.startsWith('55') && digits.length >= 12 ? `+${digits}` : `+55${digits}`;
+  const o = body.origem && typeof body.origem === 'object' ? body.origem : {};
+  const extra = [o.gclid && `gclid: ${clean(o.gclid, 200)}`, o.fbclid && `fbclid: ${clean(o.fbclid, 200)}`]
+    .filter(Boolean)
+    .join(' | ');
+  const mensagem = [clean(body.mensagem, 2000), extra].filter(Boolean).join('\n');
 
-  const contactFields: any[] = [
-    { field_code: 'PHONE', values: [{ value: fone, enum_code: 'WORK' }] },
-  ];
-  if (email) contactFields.push({ field_code: 'EMAIL', values: [{ value: email, enum_code: 'WORK' }] });
-
-  const lead: any = {
-    name: `LP Formulário - ${nome}`,
-    _embedded: {
-      tags: [{ name: 'Landing Page' }, { name: 'Formulário LP' }],
-      contacts: [{ first_name: nome, custom_fields_values: contactFields }],
-    },
+  // Nunca enviar campo website/hp preenchido: é o filtro de robô do n8n.
+  const payload = {
+    _origem: 'lp',
+    nome,
+    telefone,
+    email: clean(body.email, 120),
+    empresa: clean(body.empresa, 120),
+    prazo_compra: clean(body.prazo_compra, 80),
+    mensagem,
+    utm_source: clean(o.utm_source, 200),
+    utm_medium: clean(o.utm_medium, 200),
+    utm_campaign: clean(o.utm_campaign, 200),
+    utm_term: clean(o.utm_term, 200),
+    utm_content: clean(o.utm_content, 200),
+    pagina: clean(o.pagina, 500),
   };
-  const pipelineId = Number(process.env.KOMMO_PIPELINE_ID);
-  if (pipelineId) lead.pipeline_id = pipelineId;
-
-  const base = `https://${sub}.kommo.com/api/v4`;
-  const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' };
 
   try {
-    const r = await fetch(`${base}/leads/complex`, {
+    const r = await fetch(WEBHOOK, {
       method: 'POST',
-      headers,
-      body: JSON.stringify([lead]),
+      headers: {
+        'Content-Type': 'application/json',
+        // Obrigatório: sem ele o n8n descarta o envio como robô.
+        Origin: 'https://lp.amfestopas.com.br',
+      },
+      body: JSON.stringify(payload),
     });
-    const data = await r.json().catch(() => null);
-    if (!r.ok || !Array.isArray(data) || !data[0]?.id) {
-      console.error('[Kommo] erro ao criar lead', r.status, JSON.stringify(data));
-      return NextResponse.json({ ok: false, error: 'Falha no Kommo', status: r.status }, { status: 502 });
+    if (!r.ok) {
+      const t = await r.text().catch(() => '');
+      console.error('[AMF] n8n recusou o lead', r.status, t.slice(0, 200), telefone);
+      return NextResponse.json({ ok: false, error: 'Falha ao registrar' }, { status: 502 });
     }
-    const leadId = data[0].id;
-
-    // Nota com os detalhes do formulário + origem (UTM / gclid)
-    const origem = body.origem && typeof body.origem === 'object'
-      ? Object.entries(body.origem).map(([k, v]) => `${clean(k, 30)}: ${clean(v, 200)}`).filter((l) => !l.endsWith(': ')).join('\n')
-      : '';
-    const texto = [
-      'Lead do formulário da landing page (lp.amfestopas.com.br)',
-      `Nome: ${nome}`,
-      `Telefone: ${fone}`,
-      email && `E-mail: ${email}`,
-      prazo && `Prazo de compra: ${prazo}`,
-      mensagem && `Mensagem: ${mensagem}`,
-      origem && `\nOrigem:\n${origem}`,
-    ].filter(Boolean).join('\n');
-
-    await fetch(`${base}/leads/notes`, {
-      method: 'POST',
-      headers,
-      body: JSON.stringify([{ entity_id: leadId, note_type: 'common', params: { text: texto } }]),
-    }).catch((e) => console.error('[Kommo] erro ao criar nota', e));
-
-    return NextResponse.json({ ok: true, lead_id: leadId });
+    return NextResponse.json({ ok: true });
   } catch (e) {
-    console.error('[Kommo] exceção', e);
-    return NextResponse.json({ ok: false, error: 'Erro de conexão com o Kommo' }, { status: 502 });
+    console.error('[AMF] erro de conexão com o n8n', e, telefone);
+    return NextResponse.json({ ok: false, error: 'Erro de conexão' }, { status: 502 });
   }
 }

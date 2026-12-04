@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Check, ChevronRight, MessageCircle, AlertCircle, Loader2 } from 'lucide-react';
-import { supabase, type Lead } from '@/lib/supabase';
+import type { Lead } from '@/lib/supabase';
 
 const WA_NUMBER = '553134113509';
 const EMPRESA   = 'AMF Estopas';
@@ -58,18 +58,14 @@ export default function FormularioInteresse() {
     origem.pagina = window.location.href;
 
     try {
-      // Grava no Kommo e no Supabase em paralelo: basta um dar certo para o lead não se perder
-      const [kommo, banco] = await Promise.allSettled([
-        fetch('/api/lead', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...lead, origem }),
-        }).then(async (r) => { if (!r.ok) throw new Error(`Kommo ${r.status}`); return r.json(); }),
-        supabase.from('leads').insert([lead]).then(({ error }) => { if (error) throw new Error(error.message); }),
-      ]);
-      if (kommo.status === 'rejected') console.error('[AMF] Kommo:', kommo.reason);
-      if (banco.status === 'rejected') console.error('[AMF] Supabase:', banco.reason);
-      if (kommo.status === 'rejected' && banco.status === 'rejected') throw new Error('Nenhum destino salvou o lead');
+      // Envia ao servidor (/api/lead), que entrega ao CRM próprio via n8n (03/12/2026:
+      // Kommo cortada e Supabase do lp fora do ar).
+      const r = await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...lead, origem }),
+      });
+      if (!r.ok) throw new Error(`lead ${r.status}`);
 
       // Evento para GTM / Google Ads / Meta (conversão)
       (window as any).dataLayer = (window as any).dataLayer || [];
