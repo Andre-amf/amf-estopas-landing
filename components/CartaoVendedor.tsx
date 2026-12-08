@@ -54,7 +54,7 @@ export default function CartaoVendedor() {
 
           <div className="flex items-center justify-center gap-1.5 mt-5 text-amf-muted text-xs">
             <Clock className="w-3.5 h-3.5" />
-            <span>Seg–Sex 8h–18h · Sáb 8h–12h</span>
+            <span>Seg–Qui 8h–17h · Sex 8h–16h</span>
           </div>
         </div>
       </div>

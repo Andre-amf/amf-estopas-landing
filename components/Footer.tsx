@@ -16,7 +16,7 @@ export default function Footer() {
             <div className="h-0.5 w-16 bg-amf-green rounded-full mb-4" />
             <p className="text-white/50 text-sm leading-relaxed mb-5">
               Rua Rita Ferreira, 40<br />
-              Jd Montanhes · Belo Horizonte/MG<br />
+              Jardim Montanhês · Belo Horizonte/MG<br />
               CEP 30.750-190
             </p>
             <div className="flex gap-3">
@@ -73,7 +73,7 @@ export default function Footer() {
                 className="flex items-center gap-2 text-white/50 hover:text-white transition-colors">
                 <Mail className="w-4 h-4 text-white/30" /> vendas@amfestopas.com.br
               </a>
-              <p className="text-white/25 text-xs pt-2">Seg–Sex: 8h–18h · Sáb: 8h–12h</p>
+              <p className="text-white/25 text-xs pt-2">Seg–Qui: 8h–17h · Sex: 8h–16h · almoço 12h–13h</p>
             </div>
 
             <a href="https://wa.me/553134113509?text=Olá!%20Vim%20pelo%20site%20da%20AMF%20Estopas%20e%20gostaria%20de%20um%20orçamento."

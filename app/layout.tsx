@@ -1,10 +1,13 @@
 import type { Metadata } from 'next'
 import Script from 'next/script'
 import './globals.css'
+import { SITE_URL, localBusinessJsonLd } from '@/lib/negocio'
 
 const GTM_ID = 'GTM-M6XXR76Q'
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: '/' },
   title: 'AMF Estopas | Fabricante de Estopas e Panos Industriais em BH',
   description:
     'AMF Resíduos Têxteis LTDA — fabricante direto de estopas, panos de limpeza, flanelas e tapetes industriais desde 1990. Belo Horizonte/MG. Entrega nacional. Solicite orçamento.',
@@ -12,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'AMF Estopas | Fabricante desde 1990',
     description: 'Fabricante direto de estopas e materiais de limpeza industrial. +500 clientes. Entrega nacional.',
-    url: 'https://www.amfestopas.com.br',
+    url: SITE_URL,
     siteName: 'AMF Estopas',
     locale: 'pt_BR',
     type: 'website',
@@ -37,6 +40,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             style={{ display: 'none', visibility: 'hidden' }}
           />
         </noscript>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+        />
         {children}
       </body>
     </html>

@@ -42,7 +42,7 @@ export default function SobreEmpresa() {
 
           <div className="space-y-4">
             {[
-              { titulo: 'Nossa Fábrica', texto: 'Rua Rita Ferreira, 40 – Jd Montanhes, Belo Horizonte/MG' },
+              { titulo: 'Nossa Fábrica', texto: 'Rua Rita Ferreira, 40 – Jardim Montanhês, Belo Horizonte/MG' },
               { titulo: 'Desde',         texto: '1990 — mais de 30 anos fornecendo para a indústria brasileira' },
               { titulo: 'Especialidade', texto: 'Estopas, panos, flanelas, tapetes e trapos industriais' },
               { titulo: 'Diferencial',   texto: 'Fabricação própria = preço competitivo e qualidade rastreável' },

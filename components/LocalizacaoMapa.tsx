@@ -1,10 +1,12 @@
 import { MapPin, Phone, Globe, Clock, Truck, Gift } from 'lucide-react'
+import { MAPA_EMBED_URL } from '@/lib/negocio'
+import { BotoesAbaixo } from './BotoesPerfil'
 
 const infos = [
-  { icon: MapPin, titulo: 'Fábrica',           texto: 'Rua Rita Ferreira, 40 – Jd Montanhes\nBelo Horizonte – MG · CEP 30.750-190' },
+  { icon: MapPin, titulo: 'Fábrica',           texto: 'Rua Rita Ferreira, 40 – Jardim Montanhês\nBelo Horizonte – MG · CEP 30.750-190' },
   { icon: Phone,  titulo: 'Comercial',         texto: '(31) 3411-3509\nWhatsApp e telefone' },
   { icon: Globe,  titulo: 'Loja Online',       texto: 'loja.amfestopas.com.br\nwww.amfestopas.com.br' },
-  { icon: Clock,  titulo: 'Atendimento',       texto: 'Seg a Sex: 8h – 18h\nSábado: 8h – 12h' },
+  { icon: Clock,  titulo: 'Atendimento',       texto: 'Seg a Qui: 8h – 17h\nSex: 8h – 16h · almoço 12h – 13h' },
   { icon: Truck,  titulo: 'Prazo de entrega',  texto: 'BH: 1 dia útil\nDemais regiões: 3 a 7 dias' },
   { icon: Gift,   titulo: 'Frete Grátis BH',   texto: 'Pedidos acima de R$ 300\npara Belo Horizonte e região' },
 ]
@@ -30,15 +32,16 @@ export default function LocalizacaoMapa() {
           ))}
         </div>
 
-        <div className="rounded-2xl overflow-hidden border border-amf-border shadow-sm" style={{ height: '400px' }}>
+        <div className="rounded-2xl overflow-hidden border border-amf-border shadow-sm">
           <iframe
-            title="Localização AMF Estopas"
-            src="https://maps.google.com/maps?q=Rua+Rita+Ferreira+40+Jardim+Montanhes+Belo+Horizonte+MG&output=embed"
-            width="100%" height="100%" loading="lazy"
+            title="AMF Estopas no Google Maps"
+            src={MAPA_EMBED_URL}
+            width="100%" height="400" loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            style={{ border: 0 }}
+            style={{ border: 0, display: 'block' }}
           />
         </div>
+        <BotoesAbaixo />
       </div>
     </section>
   )
