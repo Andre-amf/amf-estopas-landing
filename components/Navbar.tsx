@@ -38,7 +38,7 @@ export default function Navbar() {
               <img src="/logo-amf.png" alt="AMF Estopas" className="h-10 w-auto" />
             ) : (
               <span className="font-display text-2xl font-bold">
-                <span className="text-amf-red">AMF</span>
+                <span className="text-white">AMF</span>
                 <span className="text-white"> Estopas</span>
               </span>
             )}
