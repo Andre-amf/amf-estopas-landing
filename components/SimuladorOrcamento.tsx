@@ -17,7 +17,7 @@ const produtos: Record<string, { label: string; precos: Record<string, number> }
 }
 
 function desconto(tab: string, qty: number): number {
-  if (tab === 'varejo')  return qty >= 50 ? 0.05 : 0
+  if (tab === 'varejo')  return qty >= 50 ? 0.03 : 0
   if (tab === 'atacado') return qty >= 200 ? 0.15 : qty >= 100 ? 0.10 : 0.07
   return 0.25
 }
