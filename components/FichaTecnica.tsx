@@ -4,7 +4,7 @@ const stats = [
   { icon: CalendarCheck, valor: '+30 Anos', label: 'de mercado' },
   { icon: Package,       valor: '8+',       label: 'Linhas de produto' },
   { icon: Globe,         valor: 'Brasil',   label: 'Entrega nacional' },
-  { icon: Users,         valor: '+500',     label: 'Clientes ativos' },
+  { icon: Users,         valor: '+10.000',  label: 'Clientes desde 1990' },
 ]
 
 const tags = [

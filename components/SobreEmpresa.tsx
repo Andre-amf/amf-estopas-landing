@@ -9,7 +9,7 @@ Nossa fábrica está localizada em Belo Horizonte/MG, no Jardim Montanhes, onde 
 
 Trabalhamos com fibras naturais e recicladas, contribuindo para uma cadeia têxtil mais sustentável. Nossos produtos atendem indústrias metalúrgicas, automotivas, alimentícias, químicas e de manutenção predial.
 
-Com mais de 500 clientes ativos e uma taxa de recompra superior a 90%, nossa maior conquista é a confiança que as indústrias depositam em nós ano após ano.
+Com mais de 10.000 clientes atendidos desde 1990, nossa maior conquista é a confiança que as indústrias depositam em nós ano após ano.
 `
 
 export default function SobreEmpresa() {

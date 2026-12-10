@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   keywords: 'estopa industrial, panos de limpeza industrial, flanela industrial, tapete industrial, fabricante estopa BH, estopa algodão belo horizonte',
   openGraph: {
     title: 'AMF Estopas | Fabricante desde 1990',
-    description: 'Fabricante direto de estopas e materiais de limpeza industrial. +500 clientes. Entrega nacional.',
+    description: 'Fabricante direto de estopas e materiais de limpeza industrial. Mais de 10.000 clientes desde 1990. Entrega nacional.',
     url: SITE_URL,
     siteName: 'AMF Estopas',
     locale: 'pt_BR',

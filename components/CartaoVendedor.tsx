@@ -36,7 +36,7 @@ export default function CartaoVendedor() {
               <span className="text-amf-navy font-semibold">4.9</span>
             </div>
             <div className="h-4 w-px bg-amf-border" />
-            <span className="text-amf-muted">+500 clientes</span>
+            <span className="text-amf-muted">+10.000 clientes</span>
             <div className="h-4 w-px bg-amf-border" />
             <span className="text-amf-muted">+30 anos</span>
           </div>
