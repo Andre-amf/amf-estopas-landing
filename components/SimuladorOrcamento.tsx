@@ -1,40 +1,51 @@
 'use client'
 import { useState } from 'react'
-import { MessageCircle, Sparkles } from 'lucide-react'
+import { MessageCircle } from 'lucide-react'
 
-const tabs = [
-  { id: 'varejo',      label: 'Varejo',      badge: null },
-  { id: 'atacado',     label: 'Atacado',     badge: 'Desconto especial' },
-  { id: 'corporativo', label: 'Corporativo', badge: 'Contrato mensal' },
+// Preços oficiais da AMF por embalagem (tabela que os agentes usam:
+// sala/contexto/catalogo_amf.md §4, igual à loja virtual). Não há desconto
+// por volume: o único desconto é 3% à vista (§8). Cartão sempre em 1x.
+type Produto = { nome: string; precos: Record<number, number> }
+
+const produtos: Produto[] = [
+  { nome: 'Estopa Branca Super Extra',        precos: { 1: 45, 10: 160, 30: 450, 60: 720, 100: 1200 } },
+  { nome: 'Estopa Branca Extra',              precos: { 1: 45, 10: 150, 30: 420, 60: 660, 100: 1100 } },
+  { nome: 'Estopa Branca 1ª (Mista)',         precos: { 30: 390, 60: 600, 100: 1000 } },
+  { nome: 'Estopa de Cor Extra',              precos: { 30: 330, 60: 480, 100: 800 } },
+  { nome: 'Trapo de Malha Sem Costura',       precos: { 1: 45, 10: 160, 30: 450, 60: 720, 100: 1200 } },
+  { nome: 'Trapo Branco Lavado',              precos: { 1: 45, 10: 210, 30: 600, 60: 1020, 100: 1700 } },
+  { nome: 'Trapo Colorido Brim',              precos: { 1: 45, 10: 140, 30: 390, 60: 432, 100: 720 } },
+  { nome: 'Toalha Azul Recuperada',           precos: { 1: 45, 10: 220, 30: 630, 60: 1080, 100: 1800 } },
+  { nome: 'Toalha Industrial Branca (Wiper)', precos: { 1: 45, 10: 270, 30: 780, 60: 1380, 100: 2300 } },
+  { nome: 'Flanelas Laranja e Branca',        precos: { 1: 45, 10: 310, 30: 900, 60: 1620, 100: 2700 } },
+  { nome: 'Cadilho Azul',                     precos: { 1: 45, 10: 170, 30: 450, 60: 720, 100: 1200 } },
+  { nome: 'Tecido Americano Cru',             precos: { 25: 400, 100: 1400 } },
 ]
 
-const produtos: Record<string, { label: string; precos: Record<string, number> }> = {
-  estopa:  { label: 'Estopa Branca',     precos: { varejo: 18,  atacado: 14,  corporativo: 11 } },
-  pano:    { label: 'Pano de Limpeza',   precos: { varejo: 22,  atacado: 17,  corporativo: 13 } },
-  flanela: { label: 'Flanela',           precos: { varejo: 28,  atacado: 22,  corporativo: 17 } },
-  tapete:  { label: 'Tapete Industrial', precos: { varejo: 35,  atacado: 27,  corporativo: 21 } },
-  trapo:   { label: 'Trapo',            precos: { varejo: 10,  atacado: 7.5, corporativo: 5.5 } },
-}
-
-function desconto(tab: string, qty: number): number {
-  if (tab === 'varejo')  return qty >= 50 ? 0.03 : 0
-  if (tab === 'atacado') return qty >= 200 ? 0.15 : qty >= 100 ? 0.10 : 0.07
-  return 0.25
-}
+const brl = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 
 export default function SimuladorOrcamento() {
-  const [tab, setTab]         = useState('varejo')
-  const [produto, setProduto] = useState('estopa')
-  const [qty, setQty]         = useState(50)
+  const [pi, setPi]   = useState(0)
+  const produto       = produtos[pi]
+  const embalagens    = Object.keys(produto.precos).map(Number)
+  const [emb, setEmb] = useState(10)
+  const [qtd, setQtd] = useState(1)
 
-  const precoUnitario    = produtos[produto].precos[tab]
-  const desc             = desconto(tab, qty)
-  const precoComDesconto = precoUnitario * (1 - desc)
-  const total            = precoComDesconto * qty
-  const economia         = precoUnitario * qty * desc
+  const kgEmb  = produto.precos[emb] ? emb : embalagens[0]
+  const preco  = produto.precos[kgEmb]
+  const total  = preco * qtd
+  const avista = total * 0.97
+  const kg     = kgEmb * qtd
+  const freteGratis = kg >= 10 && kg <= 100
+
+  const escolherProduto = (i: number) => {
+    setPi(i)
+    const e = Object.keys(produtos[i].precos).map(Number)
+    if (!produtos[i].precos[emb]) setEmb(e.includes(10) ? 10 : e[0])
+  }
 
   const msg = encodeURIComponent(
-    `Olá! Fiz uma simulação no site da AMF Estopas:\n\nProduto: ${produtos[produto].label}\nQuantidade: ${qty} kg\nModalidade: ${tab}\nTotal estimado: R$ ${total.toFixed(2)}\n\nGostaria de confirmar o orçamento.`
+    `Olá! Fiz uma simulação no site da AMF Estopas:\n\nProduto: ${produto.nome}\nEmbalagem: ${kgEmb} kg\nQuantidade: ${qtd} (${kg} kg)\nTotal pela tabela: ${brl(total)}\nÀ vista (3% de desconto): ${brl(avista)}\n\nGostaria de confirmar o orçamento.`
   )
 
   return (
@@ -47,81 +58,78 @@ export default function SimuladorOrcamento() {
             <div className="h-px w-8 bg-amf-red" />
           </div>
           <h2 className="font-display text-3xl md:text-4xl font-bold text-amf-navy">Simulador de Orçamento</h2>
+          <p className="text-amf-muted text-sm mt-3">Preços da tabela AMF, por embalagem.</p>
         </div>
 
         <div className="bg-white border border-amf-border rounded-3xl p-6 md:p-8 shadow-sm">
-          {/* Tabs — ativo em verde */}
-          <div className="flex gap-2 mb-8 bg-amf-light p-1 rounded-2xl">
-            {tabs.map(t => (
-              <button key={t.id} onClick={() => setTab(t.id)}
-                className={`flex-1 flex flex-col items-center py-3 rounded-xl text-sm font-medium transition-all duration-300 ${
-                  tab === t.id ? 'bg-amf-green text-white shadow' : 'text-amf-muted hover:text-amf-navy'
-                }`}>
-                <span>{t.label}</span>
-                {t.badge && <span className={`text-[10px] mt-0.5 ${tab === t.id ? 'text-white/70' : 'text-amf-red'}`}>{t.badge}</span>}
-              </button>
-            ))}
-          </div>
-
-          {tab === 'corporativo' && (
-            <div className="bg-green-50 border border-green-200 rounded-2xl p-5 mb-6 flex items-start gap-3">
-              <Sparkles className="w-5 h-5 text-amf-green flex-shrink-0 mt-0.5" />
-              <div>
-                <p className="text-amf-green font-semibold text-sm mb-1">Contrato Mensal Corporativo</p>
-                <p className="text-amf-muted text-xs">Para indústrias com consumo recorrente. Inclui preço fixo mensal, entrega programada e suporte dedicado. Desconto de 25% garantido.</p>
-              </div>
-            </div>
-          )}
-
           <div className="grid md:grid-cols-2 gap-6">
             <div className="space-y-6">
               <div>
-                <label className="block text-amf-muted text-xs font-medium uppercase tracking-wider mb-2">Produto</label>
-                <select value={produto} onChange={e => setProduto(e.target.value)}
+                <label htmlFor="sim-produto" className="block text-amf-muted text-xs font-medium uppercase tracking-wider mb-2">Produto</label>
+                <select id="sim-produto" value={pi} onChange={e => escolherProduto(Number(e.target.value))}
                   className="w-full bg-amf-light border border-amf-border text-amf-text rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-amf-green transition-colors">
-                  {Object.entries(produtos).map(([key, { label }]) => (
-                    <option key={key} value={key}>{label}</option>
-                  ))}
+                  {produtos.map((p, i) => <option key={p.nome} value={i}>{p.nome}</option>)}
                 </select>
               </div>
+
               <div>
-                <label className="block text-amf-muted text-xs font-medium uppercase tracking-wider mb-2">
-                  Quantidade: <span className="text-amf-green font-bold">{qty} kg</span>
-                </label>
-                <input type="range" min={1} max={500} value={qty} onChange={e => setQty(Number(e.target.value))} className="w-full" />
-                <div className="flex justify-between text-amf-muted text-xs mt-1"><span>1 kg</span><span>500 kg</span></div>
+                <span className="block text-amf-muted text-xs font-medium uppercase tracking-wider mb-2">Embalagem</span>
+                <div className="flex flex-wrap gap-2">
+                  {embalagens.map(e => (
+                    <button key={e} type="button" onClick={() => setEmb(e)} aria-pressed={kgEmb === e}
+                      className={`px-4 py-2 rounded-xl text-sm font-semibold border transition-colors ${
+                        kgEmb === e ? 'bg-amf-green border-amf-green text-white' : 'bg-white border-amf-border text-amf-navy hover:border-amf-green'
+                      }`}>
+                      {e} kg
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <span className="block text-amf-muted text-xs font-medium uppercase tracking-wider mb-2">Quantidade de embalagens</span>
+                <div className="flex items-center gap-3">
+                  <button type="button" onClick={() => setQtd(q => Math.max(1, q - 1))} aria-label="Diminuir"
+                    className="w-10 h-10 rounded-xl border border-amf-border text-lg font-bold text-amf-navy hover:border-amf-green">−</button>
+                  <span className="min-w-[3ch] text-center text-lg font-bold text-amf-navy">{qtd}</span>
+                  <button type="button" onClick={() => setQtd(q => Math.min(50, q + 1))} aria-label="Aumentar"
+                    className="w-10 h-10 rounded-xl border border-amf-border text-lg font-bold text-amf-navy hover:border-amf-green">+</button>
+                  <span className="text-amf-muted text-sm">= {kg} kg</span>
+                </div>
               </div>
             </div>
 
             <div className="bg-amf-light border border-amf-border rounded-2xl p-5 space-y-3">
               {[
-                { label: 'Preço unitário', valor: `R$ ${precoComDesconto.toFixed(2)}/kg` },
-                { label: 'Quantidade',     valor: `${qty} kg` },
-                { label: 'Desconto',       valor: desc > 0 ? `${(desc*100).toFixed(0)}%` : '—', red: desc > 0 },
-                { label: 'Economia',       valor: desc > 0 ? `R$ ${economia.toFixed(2)}` : '—', green: desc > 0 },
+                { label: `Embalagem ${kgEmb} kg`, valor: brl(preco) },
+                { label: 'Quantidade',            valor: `${qtd} × ${kgEmb} kg` },
+                { label: 'Total pela tabela',     valor: brl(total) },
               ].map(row => (
-                <div key={row.label} className="flex justify-between text-sm border-b border-amf-border pb-2 last:border-0">
+                <div key={row.label} className="flex justify-between text-sm border-b border-amf-border pb-2">
                   <span className="text-amf-muted">{row.label}</span>
-                  <span className={(row as any).green ? 'text-amf-green font-semibold' : (row as any).red ? 'text-amf-red' : 'text-amf-navy'}>
-                    {row.valor}
-                  </span>
+                  <span className="text-amf-navy">{row.valor}</span>
                 </div>
               ))}
               <div className="pt-2 text-center">
-                <p className="text-amf-muted text-xs mb-1">Total estimado</p>
-                <p className="font-display text-3xl font-bold text-amf-navy">
-                  R$ {total.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+                <p className="text-amf-muted text-xs mb-1">À vista, com 3% de desconto</p>
+                <p className="font-display text-3xl font-bold text-amf-navy">{brl(avista)}</p>
+                <p className={`text-xs mt-2 font-semibold ${freteGratis ? 'text-amf-green' : 'text-amf-muted'}`}>
+                  {freteGratis
+                    ? 'Frete grátis em BH, Contagem e Betim'
+                    : 'Frete grátis em BH, Contagem e Betim de 10 a 100 kg'}
                 </p>
               </div>
             </div>
           </div>
 
-          {/* CTA verde */}
           <a href={`https://wa.me/553134113509?text=${msg}`} target="_blank" rel="noopener noreferrer"
             className="mt-6 flex items-center justify-center gap-2 w-full bg-amf-green hover:bg-amf-green-dark text-white font-semibold py-4 rounded-2xl transition-all duration-300 hover:scale-[1.02] shadow-lg shadow-green-200">
             <MessageCircle className="w-5 h-5" /> Confirmar orçamento no WhatsApp
           </a>
-          <p className="text-amf-muted text-xs text-center mt-3">* Valores estimados. Orçamento oficial emitido pelo vendedor.</p>
+          <p className="text-amf-muted text-xs text-center mt-3">
+            Preço da tabela por embalagem. À vista tem 3% de desconto; cartão em 1x; boleto faturado após cadastro.
+            Fora de BH, Contagem e Betim o frete é calculado à parte.
+          </p>
         </div>
       </div>
     </section>

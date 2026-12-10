@@ -7,8 +7,8 @@ const infos = [
   { icon: Phone,  titulo: 'Comercial',         texto: '(31) 3411-3509\nWhatsApp e telefone' },
   { icon: Globe,  titulo: 'Loja Online',       texto: 'loja.amfestopas.com.br\nwww.amfestopas.com.br' },
   { icon: Clock,  titulo: 'Atendimento',       texto: 'Seg a Qui: 8h – 17h\nSex: 8h – 16h · almoço 12h – 13h' },
-  { icon: Truck,  titulo: 'Prazo de entrega',  texto: 'BH: 1 dia útil\nDemais regiões: 3 a 7 dias' },
-  { icon: Gift,   titulo: 'Frete Grátis BH',   texto: 'Pedidos acima de R$ 300\npara Belo Horizonte e região' },
+  { icon: Truck,  titulo: 'Prazo de entrega',  texto: 'Geralmente 3 a 4 dias\nconfirmado no fechamento do pedido' },
+  { icon: Gift,   titulo: 'Frete Grátis',      texto: 'Pedidos de 10 a 100 kg\nem BH, Contagem e Betim' },
 ]
 
 export default function LocalizacaoMapa() {

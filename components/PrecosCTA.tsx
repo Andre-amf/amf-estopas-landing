@@ -19,7 +19,7 @@ export default function PrecosCTA() {
             <Percent className="w-3.5 h-3.5" /> 3% desconto no Pix
           </span>
           <span className="flex items-center gap-2 bg-white/10 border border-white/20 text-white/70 text-sm px-4 py-2 rounded-full">
-            <Truck className="w-3.5 h-3.5" /> Frete grátis em BH
+            <Truck className="w-3.5 h-3.5" /> Frete grátis em BH, Contagem e Betim
           </span>
         </div>
 
