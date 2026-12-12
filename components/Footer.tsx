@@ -39,10 +39,10 @@ export default function Footer() {
             <ul className="space-y-3">
               {[
                 { label: 'Loja virtual',         href: 'https://loja.amfestopas.com.br' },
-                { label: 'Catálogo de produtos',  href: '#produtos'   },
-                { label: 'Sobre a empresa',       href: '#sobre'      },
-                { label: 'Solicitar orçamento',   href: '#formulario' },
-                { label: 'Como chegar',           href: '#localizacao'},
+                { label: 'Catálogo de produtos',  href: '/#produtos'   },
+                { label: 'Sobre a empresa',       href: '/#sobre'      },
+                { label: 'Solicitar orçamento',   href: '/#formulario' },
+                { label: 'Como chegar',           href: '/#localizacao'},
               ].map(link => (
                 <li key={link.label}>
                   <a href={link.href}
