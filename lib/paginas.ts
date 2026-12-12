@@ -71,6 +71,13 @@ export const PRODUTOS: Record<string, Produto> = {
     usos: 'Pintura, estrutura metálica e uso com solvente.',
     fardos: f([10, 180], [30, 510], [60, 840], [100, 1400]),
   },
+  brancoLavado: {
+    nome: 'Trapo Branco Lavado',
+    foto: '/paginas/trapo-branco-lavado.webp',
+    resumo: '100% algodão, lavado, não solta fiapo. 40x40 cm, 18 a 20 unidades por kg.',
+    usos: 'Acabamento fino, motor elétrico, gerador e pintura eletrostática.',
+    fardos: f([10, 210], [30, 600], [60, 1020], [100, 1700]),
+  },
   brim: {
     nome: 'Trapo Colorido Brim',
     foto: '/paginas/trapo-colorido-brim.webp',
@@ -155,7 +162,7 @@ export const PAGINAS: Pagina[] = [
     h1: 'Pano e trapo para limpeza industrial em BH',
     sub: 'Produção própria desde 1990. Trapo de malha, brim e toalha em fardos de 10 a 100 kg, com nota fiscal.',
     pergunta: 'Qual pano para o seu serviço?',
-    produtos: ['semCostura', 'costurado1', 'costurado2', 'costuradoBranco', 'brim', 'toalhaAzul'],
+    produtos: ['semCostura', 'brancoLavado', 'costurado1', 'costurado2', 'costuradoBranco', 'brim', 'toalhaAzul'],
     faq: [
       { q: 'Qual o melhor trapo para limpeza industrial?', r: 'O Trapo de Malha Sem Costura: 100% algodão, não solta fiapo e dura mais. Para óleo e graxa com custo menor, o Trapo de Malha Costurado (2ª). Para solvente, o Costurado Branco.' },
       { q: 'Quanto custa o kg do trapo?', r: 'O Trapo de Malha Sem Costura sai R$ 160,00 no fardo de 10 kg e R$ 1.200,00 no fardo de 100 kg (R$ 12,00 o kg). O Costurado (2ª) sai R$ 120,00 no fardo de 10 kg. ' + PAGAMENTO },
@@ -172,7 +179,7 @@ export const PAGINAS: Pagina[] = [
     h1: 'Trapo de malha por kg',
     sub: 'Malha 100% algodão e malha costurada, vendida por kg em fardos de 10 a 100 kg. Fábrica em BH desde 1990.',
     pergunta: 'Qual trapo de malha para o seu serviço?',
-    produtos: ['semCostura', 'costurado1', 'costurado2', 'costuradoBranco'],
+    produtos: ['semCostura', 'brancoLavado', 'costurado1', 'costurado2', 'costuradoBranco'],
     faq: [
       { q: 'Quantas peças vêm em 1 kg de trapo de malha?', r: 'O Trapo de Malha Sem Costura vem em 30x30 e 30x40 cm, de 24 a 26 unidades por kg.' },
       { q: 'Qual a diferença entre sem costura e costurado?', r: 'O sem costura é 100% algodão, não solta fiapo e dura mais. O costurado é feito de retalhos unidos: o de 1ª é 100% algodão, o de 2ª mistura sintético e é o mais em conta, e o branco aguenta solvente.' },
