@@ -14,7 +14,7 @@ const produtos = [
   { foto: '/home/tecido-americano-cru.webp', nome: 'Tecido Americano Cru', uso: 'Artesanato e estofado' },
 ]
 
-const titulo = 'Estopa e pano certos para o seu serviço'
+const titulo = 'Estopas e panos de limpeza direto da fábrica, desde 1990'
 
 export default function Hero() {
   return (
@@ -25,7 +25,7 @@ export default function Hero() {
           <img src="/logo-amf.png" alt="AMF Estopas e Panos para Limpeza" className="h-12 w-auto" />
         </div>
 
-        <h1 className="font-extrabold leading-[1.03] text-[clamp(2.3rem,4.6vw,4.2rem)] max-w-[17ch]">
+        <h1 className="font-extrabold leading-[1.03] text-[clamp(2.3rem,4.6vw,4.2rem)] max-w-[20ch] text-balance">
           {titulo.split(' ').map((p, i) => (
             <span key={i} className="hero-b-palavra inline-block" style={{ animationDelay: `${i * 0.07}s` }}>
               {p}&nbsp;
@@ -34,7 +34,7 @@ export default function Hero() {
         </h1>
 
         <p className="hero-b-entra text-lg md:text-xl mt-5 max-w-[40ch] leading-relaxed text-white/95" style={{ animationDelay: '0.7s' }}>
-          Fábrica em BH desde 1990. Atacado e varejo, entrega para todo o Brasil.
+          Fabricamos, cortamos e entregamos. Mais de 10.000 empresas atendidas.
         </p>
 
         <div className="hero-b-entra flex flex-col sm:flex-row gap-3 mt-7" style={{ animationDelay: '0.85s' }}>
@@ -47,6 +47,7 @@ export default function Hero() {
             Ver produtos
           </a>
         </div>
+
       </div>
 
       <div className="hero-b-faixa bg-amf-red-dark py-5 mt-8">
