@@ -12,7 +12,7 @@ export const WA_REPOSICAO =
 
 const textoReposicao =
   'Você escolhe o produto, a quantidade e a frequência. A AMF entrega sozinha, a preço de tabela, sem você precisar lembrar de pedir.'
-const textoAmostra = 'Teste nossos panos na sua empresa antes de comprar. Um kit por CNPJ.'
+const textoAmostra = 'Teste nossos panos na sua empresa antes de comprar. Um kit por CNPJ, na Grande BH.'
 
 /** Dois cartões lado a lado logo abaixo do topo (opção 1 do André, 14/12). */
 export function OfertasCartoes() {
