@@ -5,11 +5,14 @@ import { MessageCircle } from 'lucide-react'
 // Preços oficiais da AMF por embalagem (tabela que os agentes usam:
 // sala/contexto/catalogo_amf.md §4, igual à loja virtual). Não há desconto
 // por volume: o único desconto é 3% à vista (§8). Cartão sempre em 1x.
+// Acima de 100 kg no total vale o preço por kg da faixa de 100 kg, também
+// quando o pedido é montado com fardos menores. Estopa de fardo e cadilho
+// não têm embalagem de 1 kg.
 type Produto = { nome: string; precos: Record<number, number> }
 
 const produtos: Produto[] = [
-  { nome: 'Estopa Branca Super Extra',        precos: { 1: 45, 10: 160, 30: 450, 60: 720, 100: 1200 } },
-  { nome: 'Estopa Branca Extra',              precos: { 1: 45, 10: 150, 30: 420, 60: 660, 100: 1100 } },
+  { nome: 'Estopa Branca Super Extra',        precos: { 10: 160, 30: 450, 60: 720, 100: 1200 } },
+  { nome: 'Estopa Branca Extra',              precos: { 10: 150, 30: 420, 60: 660, 100: 1100 } },
   { nome: 'Estopa Branca 1ª (Mista)',         precos: { 30: 390, 60: 600, 100: 1000 } },
   { nome: 'Estopa de Cor Extra',              precos: { 30: 330, 60: 480, 100: 800 } },
   { nome: 'Trapo de Malha Sem Costura',       precos: { 1: 45, 10: 160, 30: 450, 60: 720, 100: 1200 } },
@@ -18,7 +21,7 @@ const produtos: Produto[] = [
   { nome: 'Toalha Azul Recuperada',           precos: { 1: 45, 10: 220, 30: 630, 60: 1080, 100: 1800 } },
   { nome: 'Toalha Industrial Branca (Wiper)', precos: { 1: 45, 10: 270, 30: 780, 60: 1380, 100: 2300 } },
   { nome: 'Flanelas Laranja e Branca',        precos: { 1: 45, 10: 310, 30: 900, 60: 1620, 100: 2700 } },
-  { nome: 'Cadilho Azul',                     precos: { 1: 45, 10: 170, 30: 450, 60: 720, 100: 1200 } },
+  { nome: 'Cadilho Azul',                     precos: { 10: 170, 30: 450, 60: 720, 100: 1200 } },
   { nome: 'Tecido Americano Cru',             precos: { 25: 400, 100: 1400 } },
 ]
 
@@ -33,9 +36,11 @@ export default function SimuladorOrcamento() {
 
   const kgEmb  = produto.precos[emb] ? emb : embalagens[0]
   const preco  = produto.precos[kgEmb]
-  const total  = preco * qtd
-  const avista = total * 0.97
   const kg     = kgEmb * qtd
+  const kgFaixa100 = produto.precos[100] ? produto.precos[100] / 100 : null
+  const acima100 = kg > 100 && kgFaixa100 !== null
+  const total  = acima100 && kgFaixa100 !== null ? Math.round(kg * kgFaixa100 * 100) / 100 : preco * qtd
+  const avista = total * 0.97
   const freteGratis = kg >= 10 && kg <= 100
 
   const escolherProduto = (i: number) => {
@@ -103,6 +108,9 @@ export default function SimuladorOrcamento() {
               {[
                 { label: `Embalagem ${kgEmb} kg`, valor: brl(preco) },
                 { label: 'Quantidade',            valor: `${qtd} × ${kgEmb} kg` },
+                ...(acima100 && kgFaixa100 !== null
+                  ? [{ label: 'Acima de 100 kg', valor: `${brl(kgFaixa100)} o kg` }]
+                  : []),
                 { label: 'Total pela tabela',     valor: brl(total) },
               ].map(row => (
                 <div key={row.label} className="flex justify-between text-sm border-b border-amf-border pb-2">
