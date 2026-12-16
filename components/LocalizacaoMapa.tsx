@@ -6,7 +6,7 @@ const infos = [
   { icon: MapPin, titulo: 'Fábrica',           texto: 'Rua Rita Ferreira, 40 – Jardim Montanhês\nBelo Horizonte – MG · CEP 30.750-190' },
   { icon: Phone,  titulo: 'Comercial',         texto: '(31) 3411-3509\nWhatsApp e telefone' },
   { icon: Globe,  titulo: 'Loja Online',       texto: 'loja.amfestopas.com.br\nwww.amfestopas.com.br' },
-  { icon: Clock,  titulo: 'Atendimento',       texto: 'Seg a Qui: 8h – 17h\nSex: 8h – 16h · almoço 12h – 13h' },
+  { icon: Clock,  titulo: 'Atendimento',       texto: 'Seg a Qui: 8h – 16h30\nSex: 8h – 16h · almoço 12h – 13h' },
   { icon: Truck,  titulo: 'Prazo de entrega',  texto: 'Geralmente 3 a 4 dias\nconfirmado no fechamento do pedido' },
   { icon: Gift,   titulo: 'Frete Grátis',      texto: 'Pedidos de 10 a 100 kg\nem BH, Contagem e Betim' },
 ]

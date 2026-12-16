@@ -159,7 +159,7 @@ export default function PaginaSeo({ p }: { p: Pagina }) {
         <aside className="bg-amf-light rounded-2xl p-6 self-start">
           <h2 className="text-xl font-bold">Fábrica em BH</h2>
           <p className="mt-2 text-amf-text">Rua Rita Ferreira, 40, Jardim Montanhês, Belo Horizonte/MG.</p>
-          <p className="mt-1 text-amf-text">Seg a qui 8h–17h, sex 8h–16h.</p>
+          <p className="mt-1 text-amf-text">Seg a qui 8h–16h30, sex 8h–16h.</p>
           <div className="mt-4 flex flex-wrap gap-3">
             <a href={wa} className="inline-flex items-center gap-2 bg-amf-green hover:bg-amf-green-dark text-white font-semibold px-4 py-3 rounded-lg transition-colors">
               <MessageCircle className="w-4 h-4" aria-hidden /> WhatsApp

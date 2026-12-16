@@ -146,7 +146,7 @@ export const PAGINAS: Pagina[] = [
     pergunta: 'Qual estopa para o seu serviço?',
     produtos: ['superExtra', 'brancaExtra', 'mista', 'corExtra'],
     faq: [
-      { q: 'Onde comprar estopa em BH?', r: 'Na fábrica da AMF: Rua Rita Ferreira, 40, Jardim Montanhês. Segunda a quinta das 8h às 17h, sexta das 8h às 16h (almoço das 12h às 13h). Ou pelo WhatsApp (31) 3411-3509.' },
+      { q: 'Onde comprar estopa em BH?', r: 'Na fábrica da AMF: Rua Rita Ferreira, 40, Jardim Montanhês. Segunda a quinta das 8h às 16h30, sexta das 8h às 16h (almoço das 12h às 13h). Ou pelo WhatsApp (31) 3411-3509.' },
       { q: 'Quanto custa o kg da estopa?', r: 'Depende do tipo e do fardo. Exemplo: a Estopa Branca Super Extra no fardo de 100 kg sai R$ 1.200,00 (R$ 12,00 o kg); no fardo de 10 kg, R$ 160,00. ' + PAGAMENTO },
       { q: 'Qual estopa não solta fiapo?', r: 'A Estopa Branca Super Extra, que é 100% algodão. A Estopa Branca Extra (85% algodão) pode soltar alguns fiapos e é ótima para óleo e graxa.' },
       { q: 'Vocês entregam?', r: ENTREGA },
