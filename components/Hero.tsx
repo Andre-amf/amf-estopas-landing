@@ -22,7 +22,7 @@ export default function Hero() {
       <div className="max-w-6xl w-full mx-auto px-6">
         <div className="inline-block bg-white rounded-xl px-5 py-3 mb-6 shadow-lg shadow-black/10">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-amf.png" alt="AMF Estopas e Panos para Limpeza" className="h-12 w-auto" />
+          <img src="/logo-amf-160.png" width={48} height={48} alt="AMF Estopas e Panos para Limpeza" className="h-12 w-auto" />
         </div>
 
         <h1 className="font-extrabold leading-[1.03] text-[clamp(2.3rem,4.6vw,4.2rem)] max-w-[20ch] text-balance">

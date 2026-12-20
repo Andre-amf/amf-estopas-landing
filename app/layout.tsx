@@ -1,9 +1,13 @@
 import type { Metadata } from 'next'
 import Script from 'next/script'
+import { Inter, Playfair_Display } from 'next/font/google'
 import './globals.css'
 import { SITE_URL, localBusinessJsonLd } from '@/lib/negocio'
 
 const GTM_ID = 'GTM-M6XXR76Q'
+
+const inter = Inter({ subsets: ['latin'], weight: ['300', '400', '500', '600', '700'], variable: '--font-inter', display: 'swap' })
+const playfair = Playfair_Display({ subsets: ['latin'], weight: ['400', '600', '700', '900'], style: ['normal', 'italic'], variable: '--font-playfair', display: 'swap' })
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -26,7 +30,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" className={`${inter.variable} ${playfair.variable}`}>
       <body>
         {/* Google Tag Manager: mede clique no WhatsApp e formulário (conversão do Google Ads) */}
         <Script id="gtm" strategy="afterInteractive">

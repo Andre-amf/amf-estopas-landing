@@ -66,7 +66,7 @@ export default function PaginaSeo({ p }: { p: Pagina }) {
         <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
           <a href="/" aria-label="AMF Estopas, página inicial" className="flex items-center gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-amf.png" alt="" className="h-14 w-14 -my-2" />
+            <img src="/logo-amf-160.png" width={56} height={56} alt="" className="h-14 w-14 -my-2" />
             <span className="font-bold text-lg tracking-tight">AMF Estopas</span>
           </a>
           <a href={wa} className="inline-flex items-center gap-2 bg-amf-green hover:bg-amf-green-dark text-white text-sm font-semibold px-4 py-2.5 rounded-lg transition-colors">
@@ -86,14 +86,14 @@ export default function PaginaSeo({ p }: { p: Pagina }) {
       <section className="max-w-6xl mx-auto px-5 pb-12">
         <h2 className="text-2xl md:text-3xl font-bold mb-6">{p.pergunta}</h2>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {p.produtos.map(k => {
+          {p.produtos.map((k, i) => {
             const pr = PRODUTOS[k]
             const menor = pr.fardos[0]
             const maior = pr.fardos[pr.fardos.length - 1]
             return (
               <article key={k} className="rounded-2xl overflow-hidden border border-amf-border bg-white">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={pr.foto} alt={pr.nome} width={640} height={640} loading="lazy" className="w-full aspect-square object-cover" />
+                <img src={pr.foto} alt={pr.nome} width={640} height={640} loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} className="w-full aspect-square object-cover" />
                 <div className="p-4">
                   <h3 className="font-bold text-lg leading-snug">{pr.nome}</h3>
                   <p className="text-amf-red-dark font-semibold text-sm mt-1">
@@ -126,7 +126,7 @@ export default function PaginaSeo({ p }: { p: Pagina }) {
               </tr>
             </thead>
             <tbody>
-              {p.produtos.map(k => {
+              {p.produtos.map((k, i) => {
                 const pr = PRODUTOS[k]
                 return (
                   <tr key={k} className="border-b border-amf-border">
