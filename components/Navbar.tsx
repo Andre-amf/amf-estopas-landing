@@ -35,7 +35,7 @@ export default function Navbar() {
           <a href="#" className="flex-shrink-0">
             {scrolled ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src="/logo-amf-160.png" width={40} height={40} alt="AMF Estopas" className="h-10 w-auto" />
+              <img src="/logo-amf-160.webp" width={40} height={40} alt="AMF Estopas" className="h-10 w-auto" />
             ) : (
               <span className="font-display text-2xl font-bold">
                 <span className="text-white">AMF</span>

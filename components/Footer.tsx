@@ -10,7 +10,7 @@ export default function Footer() {
           <div>
             <div className="bg-white rounded-xl px-5 py-3 inline-block mb-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo-amf-160.png" width={48} height={48} alt="AMF Estopas e Panos para Limpeza" className="h-12 w-auto" />
+              <img src="/logo-amf-160.webp" width={48} height={48} alt="AMF Estopas e Panos para Limpeza" className="h-12 w-auto" />
             </div>
             <p className="text-white/40 text-xs mb-1">AMF Resíduos Têxteis LTDA</p>
             <div className="h-0.5 w-16 bg-amf-green rounded-full mb-4" />

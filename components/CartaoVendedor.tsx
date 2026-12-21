@@ -20,7 +20,7 @@ export default function CartaoVendedor() {
           {/* Logo AMF no lugar da foto genérica */}
           <div className="relative w-28 h-28 mx-auto mb-5 bg-amf-light rounded-full flex items-center justify-center border-2 border-amf-border">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-amf-160.png" width={80} height={80} alt="AMF Estopas" className="w-20 h-20 object-contain" />
+            <img src="/logo-amf-160.webp" width={80} height={80} alt="AMF Estopas" className="w-20 h-20 object-contain" />
             <div className="absolute -bottom-1 -right-1 w-7 h-7 bg-amf-green rounded-full border-2 border-white flex items-center justify-center">
               <span className="w-2.5 h-2.5 bg-white rounded-full" />
             </div>

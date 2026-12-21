@@ -66,7 +66,7 @@ export default function PaginaSeo({ p }: { p: Pagina }) {
         <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
           <a href="/" aria-label="AMF Estopas, página inicial" className="flex items-center gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-amf-160.png" width={56} height={56} alt="" className="h-14 w-14 -my-2" />
+            <img src="/logo-amf-160.webp" width={56} height={56} alt="" className="h-14 w-14 -my-2" />
             <span className="font-bold text-lg tracking-tight">AMF Estopas</span>
           </a>
           <a href={wa} className="inline-flex items-center gap-2 bg-amf-green hover:bg-amf-green-dark text-white text-sm font-semibold px-4 py-2.5 rounded-lg transition-colors">

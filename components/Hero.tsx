@@ -22,7 +22,7 @@ export default function Hero() {
       <div className="max-w-6xl w-full mx-auto px-6">
         <div className="inline-block bg-white rounded-xl px-5 py-3 mb-6 shadow-lg shadow-black/10">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-amf-160.png" width={48} height={48} alt="AMF Estopas e Panos para Limpeza" className="h-12 w-auto" />
+          <img src="/logo-amf-160.webp" width={48} height={48} alt="AMF Estopas e Panos para Limpeza" className="h-12 w-auto" />
         </div>
 
         <h1 className="font-extrabold leading-[1.03] text-[clamp(2.3rem,4.6vw,4.2rem)] max-w-[20ch] text-balance">
@@ -52,12 +52,15 @@ export default function Hero() {
 
       <div className="hero-b-faixa bg-amf-red-dark py-5 mt-8">
         <div className="hero-b-trilho flex gap-5 w-max">
-          {[0, 1].map(volta => produtos.map(p => (
+          {[0, 1].map(volta => produtos.map((p, i) => (
             <a key={`${volta}-${p.nome}`} href="#produtos"
               aria-hidden={volta === 1 ? true : undefined} tabIndex={volta === 1 ? -1 : undefined}
               className="hero-b-card block w-[260px] md:w-[300px] flex-none bg-white text-amf-navy rounded-xl overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={p.foto} alt={volta === 1 ? '' : p.nome} width={640} height={520}
+                srcSet={`${p.foto.replace('.webp', '-480.webp')} 480w, ${p.foto} 640w`}
+                sizes="(min-width: 768px) 300px, 260px"
+                loading={volta === 0 && i < 2 ? 'eager' : 'lazy'} decoding="async"
                 className="w-full h-[150px] md:h-[150px] object-cover" />
               <b className="block px-4 pt-3 text-base md:text-lg">{p.nome}</b>
               <small className="block px-4 pb-4 pt-0.5 text-amf-red font-semibold text-sm">{p.uso}</small>
